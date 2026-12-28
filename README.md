@@ -47,7 +47,6 @@ oppi is also a Pi package (`package.json`, `pi.extensions`), so an existing Pi i
 ```bash
 pi -e git:github.com/huggingface/oppi           # one run, nothing saved
 pi install --local git:github.com/huggingface/oppi@v0.1.0   # this project only (.pi/settings.json)
-pi install npm:@huggingface/oppi@0.1.0          # once published: npm publish --access public
 ```
 
 oppi replaces Pi's tools and system prompt, so a personal (global) `pi install` changes every Pi session;
