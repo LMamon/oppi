@@ -25,6 +25,7 @@ import {
 	createEditToolDefinition,
 	createReadToolDefinition,
 	createWriteToolDefinition,
+	formatSkillsForPrompt,
 	type ExtensionAPI,
 } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
@@ -46,7 +47,7 @@ const EDIT_SNIPPET_CHARS = 3_000;
 
 export function systemPrompt(cwd: string, contextFiles: { path: string; content: string }[] = []): string {
 	const parts = [
-		`You are oppi, an autonomous coding agent working in a terminal. No one will answer questions: work until the task is fully done, verify the result, then reply with a short summary.
+		`You are oppi, an autonomous coding agent working in a terminal. Work independently when the task is clear. Ask concise, targeted questions when clarification is more efficient than further investigation. Verify results and return a short summary.
 
 Tools: bash, read, edit, write.
 - bash: each call runs in a fresh shell in ${cwd} (cd does not carry over). A command is stopped after ${DEFAULT_TIMEOUT_S}s unless you pass a larger timeout (seconds). Output over ${MAX_OUTPUT_CHARS} chars keeps its start and end; the full output is saved to a file.
@@ -411,6 +412,11 @@ export default function oppi(pi: ExtensionAPI) {
 	pi.registerTool(writeTool(cwd) as any);
 	pi.on("before_agent_start", (event: any, ctx: any) => {
 		const options = event.systemPromptOptions ?? {};
-		return { systemPrompt: systemPrompt((options.cwd ?? ctx?.cwd ?? cwd).replace(/\\/g, "/"), options.contextFiles ?? []) };
+		
+		return { 
+			systemPrompt: systemPrompt(
+            (options.cwd ?? ctx?.cwd ?? cwd).replace(/\\/g, "/"),
+            options.contextFiles ?? []
+        ) + "\n\n" + formatSkillsForPrompt(options.skills ?? [])};
 	});
 }

@@ -1,8 +1,11 @@
 {
-  "name": "@huggingface/oppi",
-  "version": "0.1.0",
-  "description": "Pi with tools and a system prompt reworked from Harness Leaderboard trajectory findings",
-  "repository": { "type": "git", "url": "git+https://github.com/huggingface/oppy.git" },
+  "name": "@lmamon/oppi",
+  "version": "0.1.1",
+  "description": "Oppi optimized for supervised agentic software development with small models, native skill discovery, and multi-agent orchestration.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LMamon/oppi.git"
+  },
   "keywords": ["pi-package", "pi-extension", "coding-agent"],
   "type": "module",
   "files": ["extension/oppi.ts", "README.md"],
