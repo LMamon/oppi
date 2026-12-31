@@ -1,8 +1,8 @@
 # oppi
 
-oppi is [Pi](https://github.com/earendil-works/pi) 1.2.0 plus one Pi extension (`extension/oppi.ts`). The extension
-replaces Pi's four tools and its system prompt. Each change comes from a finding in the Harness Leaderboard
-trajectories. Pi is installed exactly as the leaderboard installs it, from the same lockfile (`lock/`).
+oppi is a [Pi](https://github.com/earendil-works/pi) extension (`extension/oppi.ts`) that replaces Pi's four tools and system prompt.
+
+This fork pins Pi 1.10.0 for local development and evaluation. The original implementation and Harness Leaderboard findings are based on Pi 1.2.0.
 
 The model, compaction, reasoning replay, sessions and JSON output all stay Pi's. On the leaderboard, Pi is
 already among the cheapest harnesses and replays reasoning, so oppi starts from it and changes only the tools
@@ -32,7 +32,7 @@ text-only notice (`[Current model does not support images…]`), and the edit ma
 ## Use
 
 ```bash
-cd lock && npm ci --ignore-scripts && cd ..     # Pi 1.2.0 from the leaderboard's lockfile
+cd lock && npm ci --ignore-scripts && cd ..     # Pi 1.10.0 from the local lockfile
 bin/oppi --print "fix the failing test"         # any pi flag works; it is pi --extension extension/oppi.ts
 ```
 
@@ -59,8 +59,8 @@ PYTHONPATH=/path/to/oppi harbor run --agent-import-path oppi_harbor:Oppi -m open
   --ak model_api=openai-completions --ae OPENAI_BASE_URL=... --ae OPENAI_API_KEY=... -p <tasks>
 ```
 
-`oppi_harbor:Oppi` is Harbor's Pi adapter with the lockfile install and the extension.
-`oppi_harbor:PiLocked` is the same install without the extension, the baseline used in the tests.
+`oppi_harbor:Oppi` installs Pi from the repository lockfile and loads the Oppi extension.
+`oppi_harbor:PiLocked` installs the same Pi version without the extension, providing a baseline for comparative evaluation.
 `HLB_CONTEXT_WINDOW`, `HLB_MAX_OUTPUT_TOKENS` and `HLB_INPUT_MODALITIES` (agent env) set the model entry,
 as on the leaderboard.
 

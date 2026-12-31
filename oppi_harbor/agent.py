@@ -1,4 +1,4 @@
-"""Harbor agents for oppi: Pi 1.2.0 (installed from the Harness Leaderboard's lockfile) plus extension/oppi.ts.
+"""Harbor agents for oppi: Pi installed from lock/ plus extension/oppi.ts.
 
     OppiMixin  what oppi adds to any Harbor Pi agent: uploads the extension and loads it with --extension.
     Oppi       standalone: Harbor's Pi adapter + the lockfile install. `--agent-import-path oppi_harbor:Oppi`.
@@ -77,7 +77,7 @@ class ModelLimitsMixin:
 
 
 class Oppi(OppiMixin, ModelLimitsMixin, Pi):
-    """oppi on Harbor's Pi adapter, with Pi installed from lock/ (the leaderboard's Pi lockfile) by npm ci."""
+    """Oppi on Harbor's Pi adapter, with Pi installed from lock/ by npm ci."""
 
     @staticmethod
     @override
